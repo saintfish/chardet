@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/jfjp/chardet"
+	"chardet"
 )
 
 func TestDetector(t *testing.T) {

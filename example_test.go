@@ -2,7 +2,8 @@ package chardet_test
 
 import (
 	"fmt"
-	"github.com/saintfish/chardet"
+
+	"github.com/jfjp/chardet"
 )
 
 var (

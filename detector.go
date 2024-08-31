@@ -14,6 +14,8 @@ type Result struct {
 	Language string
 	// Confidence of the Result. Scale from 1 to 100. The bigger, the more confident.
 	Confidence int
+	// Priority of the Result. used when confidence is same. The bigger, the more important.
+	Priority int
 }
 
 // Detector implements charset detection.
@@ -110,7 +112,7 @@ func (d *Detector) DetectAll(b []byte) ([]Result, error) {
 		return nil, NotDetectedError
 	}
 
-	sort.Sort(recognizerOutputs(outputs))
+	sort.Stable(recognizerOutputs(outputs))
 	dedupOutputs := make([]Result, 0, len(outputs))
 	foundCharsets := make(map[string]struct{}, len(outputs))
 	for _, o := range outputs {
@@ -131,6 +133,11 @@ func matchHelper(r recognizer, input *recognizerInput, outputChan chan<- recogni
 
 type recognizerOutputs []recognizerOutput
 
-func (r recognizerOutputs) Len() int           { return len(r) }
-func (r recognizerOutputs) Less(i, j int) bool { return r[i].Confidence > r[j].Confidence }
-func (r recognizerOutputs) Swap(i, j int)      { r[i], r[j] = r[j], r[i] }
+func (r recognizerOutputs) Len() int { return len(r) }
+func (r recognizerOutputs) Less(i, j int) bool {
+	if r[i].Confidence == r[j].Confidence {
+		return r[i].Priority > r[j].Priority
+	}
+	return r[i].Confidence > r[j].Confidence
+}
+func (r recognizerOutputs) Swap(i, j int) { r[i], r[j] = r[j], r[i] }

@@ -15,7 +15,8 @@ func newRecognizer_utf8() *recognizerUtf8 {
 
 func (*recognizerUtf8) Match(input *recognizerInput) (output recognizerOutput) {
 	output = recognizerOutput{
-		Charset: "UTF-8",
+		Charset:  "UTF-8",
+		Priority: 10,
 	}
 	hasBom := bytes.HasPrefix(input.raw, utf8Bom)
 	inputLen := len(input.raw)

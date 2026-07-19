@@ -13,7 +13,7 @@ var (
 	}
 )
 
-func ExampleTextDetector() {
+func ExampleNewTextDetector() {
 	detector := chardet.NewTextDetector()
 	result, err := detector.DetectBest(zh_gb18030_text)
 	if err == nil {
